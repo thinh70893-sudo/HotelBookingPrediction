@@ -1,84 +1,126 @@
-# Hotel Booking Prediction 
+# Hotel Booking Prediction
 
-Streamlit · Tiếng Việt · Logistic Regression, KNN, Decision Tree, Random Forest, SVM.
-Phiên bản V6 Compact UI Direct CSV, đã cập nhật xác nhận Best Model. CSV gốc `data/hotel_booking.csv` không đổi tên hoặc nội dung. Không đóng gói mô hình hay kết quả giả.
+**Đồ án học phần Học máy – Nhóm 8**  
+Trường Đại học Công Thương TP. Hồ Chí Minh (HUIT)
 
-## Chạy trên Windows
+## 1. Giới thiệu đề tài
 
-Dùng CPython x64 thông thường, Python 3.14 hoặc 3.15 (không dùng free-threaded). Hai ZIP có cùng mã nghiệp vụ, khác cấu hình phiên bản chạy. Chạy `run.bat` đúng phiên bản, hoặc từ PowerShell (Python 3.14):
+Hotel Booking Prediction là ứng dụng học máy hỗ trợ dự đoán khả năng hủy đặt phòng khách sạn dựa trên dữ liệu lịch sử. Hệ thống thực hiện bài toán phân loại nhị phân có giám sát với biến mục tiêu `is_canceled`:
+
+- `0`: Không hủy đặt phòng.
+- `1`: Hủy đặt phòng.
+
+Mục tiêu của đề tài là xây dựng quy trình từ tiền xử lý dữ liệu, lựa chọn thuộc tính, huấn luyện, đánh giá và so sánh mô hình đến dự đoán đơn đặt phòng mới. Kết quả dự đoán hỗ trợ khách sạn nhận diện các đơn có nguy cơ hủy và chủ động xác nhận nhu cầu lưu trú.
+
+## 2. Dữ liệu và công nghệ sử dụng
+
+Bộ dữ liệu **Hotel Booking Demand** được lưu tại `data/hotel_booking.csv`, gồm 119.390 bản ghi và 36 cột, bao gồm thông tin đặt phòng của City Hotel và Resort Hotel.
+
+| Trạng thái | Số bản ghi | Tỷ lệ |
+|---|---:|---:|
+| Không hủy | 75.166 | 62,96% |
+| Hủy | 44.224 | 37,04% |
+| Tổng cộng | 119.390 | 100% |
+
+Ứng dụng được xây dựng bằng Python và Streamlit. Pandas, NumPy và SciPy hỗ trợ xử lý dữ liệu; Scikit-learn cung cấp các thuật toán học máy và phương pháp đánh giá; Plotly và Matplotlib hỗ trợ trực quan hóa; Joblib dùng để lưu và tái sử dụng Pipeline đã huấn luyện.
+
+## 3. Các chức năng của hệ thống
+
+| Menu | Chức năng | Nội dung |
+|---|---|---|
+| 01 | Tổng quan dữ liệu | Nạp CSV, thống kê mô tả, từ điển dữ liệu và phân bố nhãn. |
+| 02 | Tiền xử lý dữ liệu | Kiểm tra Missing Values, Duplicate, Outlier, Data Leakage; mã hóa, chuẩn hóa và quản lý CSV kết quả. |
+| 03 | Phân tích thuộc tính | Pearson, Spearman, Mutual Information và lựa chọn Top-K thuộc tính. |
+| 04 | Huấn luyện mô hình | Chọn dữ liệu, thuộc tính, thuật toán và siêu tham số; huấn luyện và đánh giá mô hình. |
+| 05 | Lịch sử huấn luyện | Lưu, xem lại và quản lý cấu hình, mô hình và kết quả huấn luyện. |
+| 06 | So sánh và lựa chọn mô hình | So sánh các lần huấn luyện, xác nhận Best Model và quản lý lịch sử so sánh. |
+| 08 | Dự đoán đặt phòng | Kiểm chứng mô hình, dự đoán một đơn hoặc nhiều đơn từ CSV và lưu kết quả. |
+| 09 | Kết luận và khuyến nghị | Tổng hợp kết quả mô hình, thuộc tính quan trọng, hạn chế và đề xuất nghiệp vụ. |
+
+Chức năng Best Model (Menu 07) được tích hợp vào Menu 06.
+
+## 4. Phương pháp thực hiện
+
+### Tiền xử lý và lựa chọn thuộc tính
+
+- Xử lý dữ liệu thiếu theo đặc điểm từng thuộc tính; kiểm tra bản ghi nghi trùng và các giá trị bất thường trước khi quyết định loại bỏ.
+- Kiểm soát rò rỉ dữ liệu (Data Leakage), đặc biệt đối với `reservation_status` và `reservation_status_date`. Các trường định danh cá nhân không được dùng làm đặc trưng huấn luyện.
+- Sử dụng One-Hot Encoding cho dữ liệu danh mục và StandardScaler cho dữ liệu số khi phù hợp. Mỗi lần xử lý lưu một CSV kết quả riêng, không ghi đè dữ liệu gốc.
+- Phân tích thuộc tính bằng Pearson, Spearman và Mutual Information trên tập Fit. Hỗ trợ sử dụng toàn bộ thuộc tính đủ điều kiện hoặc Top-K thuộc tính gốc.
+
+### Huấn luyện và đánh giá
+
+Hệ thống sử dụng năm thuật toán: Logistic Regression, K-Nearest Neighbors (KNN), Decision Tree, Random Forest và Support Vector Machine (SVM).
+
+Cấu hình chia dữ liệu mặc định là Testing 20%, Training 80%, trong đó Validation chiếm 20% của Training. Random State mặc định là 42. Hệ thống hỗ trợ chia theo nhóm nghiệp vụ để hạn chế các bản ghi có đầu vào tương tự xuất hiện ở nhiều tập. Tỷ lệ thực tế có thể chênh lệch so với tỷ lệ cấu hình.
+
+Các tham số tiền xử lý được học trên dữ liệu huấn luyện phù hợp, không sử dụng Testing để lựa chọn thuộc tính hoặc mô hình. Các chỉ số đánh giá gồm Accuracy, Precision, Recall, F1-score, Confusion Matrix và ROC–AUC. Hệ thống hỗ trợ Permutation Importance và Learning Curve để phân tích mô hình.
+
+### So sánh và dự đoán
+
+Các lần huấn luyện được đối chiếu trực tiếp khi sử dụng nguồn dữ liệu và tập đánh giá tương thích. Mô hình tốt nhất được lựa chọn dựa trên kết quả Validation, mặc định theo F1-score. Testing được sử dụng để đánh giá mô hình cuối.
+
+Pipeline đã lưu được tái sử dụng để dự đoán từ dữ liệu đầu vào gốc mà không cần huấn luyện lại. Kết quả gồm nhãn dự đoán và xác suất ước tính hoặc điểm quyết định tùy thuật toán. Kết quả dự đoán chỉ mang tính hỗ trợ, không khẳng định khách hàng chắc chắn hủy phòng.
+
+## 5. Cấu trúc mã nguồn
+
+```text
+HotelBookingPrediction/
+├── app.py              # Khởi chạy ứng dụng
+├── config/             # Cấu hình hệ thống
+├── views/              # Giao diện các chức năng
+├── components/         # Thành phần giao diện và biểu đồ
+├── core/               # Xử lý dữ liệu và thuật toán học máy
+├── services/           # Điều phối nghiệp vụ và lưu trữ kết quả
+├── assets/             # Tài nguyên giao diện
+├── data/
+│   └── hotel_booking.csv
+├── tests/              # Kiểm thử tự động
+├── requirements.txt    # Danh sách thư viện
+├── run.bat             # Khởi chạy trên Windows
+└── README.md
+```
+
+Các CSV đã xử lý, bộ chia dữ liệu, mô hình và lịch sử thực nghiệm được tạo và lưu trong quá trình sử dụng ứng dụng.
+
+## 6. Cài đặt và khởi chạy
+
+**Yêu cầu:** Windows, Python 64-bit phiên bản 3.14 hoặc 3.15 tương ứng với cấu hình của bản mã nguồn.
+
+Mở PowerShell tại thư mục chứa `app.py`, sau đó chạy:
+
+```powershell
+.\run.bat
+```
+
+Hoặc tạo môi trường ảo và khởi chạy thủ công, ví dụ với Python 3.14:
 
 ```powershell
 py -3.14 -m venv .venv314
 .\.venv314\Scripts\python.exe -m pip install --upgrade pip
 .\.venv314\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
-.\.venv314\Scripts\python.exe -m pip check
 .\.venv314\Scripts\python.exe -m streamlit run app.py
 ```
 
-Python 3.15: thay `3.14` bằng `3.15` và `.venv314` bằng `.venv315`. Không sao chép venv từ máy khác. Khi nâng cấp, sao lưu project cũ và các thư mục `data/processed/`, `data/splits/`, `data/feature_selections/`, `saved_models/`, `saved_comparisons/`, `best_models/`, `saved_predictions/`. Joblib chỉ nạp từ nguồn nội bộ tin cậy và đúng phiên bản scikit-learn. Các ràng buộc phiên bản thư viện được giữ nguyên từ bản nền tảng; môi trường kiểm thử thực tế Python 3.13.5, pandas 2.2.3, scikit-learn 1.8.0; chưa chạy Windows Python 3.14/3.15 hoặc giao diện Streamlit tại máy đóng gói.
+Nếu sử dụng bản cấu hình Python 3.15, thay `3.14` bằng `3.15` và `.venv314` bằng `.venv315`.
 
-## Luồng chính 
+Truy cập ứng dụng tại `http://localhost:8501` (địa chỉ mặc định của Streamlit).
 
-1. **Menu 01** nạp CSV gốc. Không sửa dữ liệu gốc.
-2. **Menu 02** làm sạch toàn bộ CSV: kiểm tra chất lượng → Missing → Duplicate → Outlier → Leakage → kiểm tra lại. Mặc định gợi ý Unknown/No Agent/No Company; giữ nghi trùng và ngoại lai thống kê nếu chưa xác minh. Loại dòng bất hợp lệ phải xác nhận. Sau đó có hai ô tích One-Hot Encoding và StandardScaler. Không chọn, chọn một hoặc chọn cả hai. Xác nhận lựa chọn, đặt tên CSV kết quả, chọn bộ chia, chuẩn bị và xem hai CSV (gốc và kết quả), rồi nhấn **Xác nhận và lưu CSV kết quả**. Mỗi lần tạo đúng một CSV mới; xuất toàn bộ dòng còn lại sau làm sạch. Số dòng mẫu trong cấu hình bộ chia chỉ giới hạn tập học/đánh giá, không giới hạn số dòng xuất.
-3. **Quản lý CSV** hiển thị mọi file đã xuất, từng phiên bản riêng. Mỗi file có Xem toàn bộ (phân trang mọi dòng/cột, che định danh), Lưu toàn bộ về máy (xác nhận nội bộ, nút tải đầy đủ) và Xóa (xác nhận, chuyển CSV vào `.trash`, loại khỏi danh sách nhưng giữ dữ liệu nguồn để kiểm chứng các mô hình cũ; không phải xóa vĩnh viễn). Bản gốc được bảo vệ. CSV rất rộng có thể vài trăm MB; cần dung lượng đĩa và RAM phù hợp.
-4. **Menu 03** phân tích thuộc tính gốc (Pearson/Spearman `DataFrame.corr`, MI `mutual_info_classif`) trên Fit, bao gồm lựa chọn nguồn biến thể đã xuất. Không xếp hạng từng cột One-Hot; không dùng Target/PII/Leakage làm X.
-5. **Menu 04** chọn một CSV thực sự có trong kho; Toàn bộ dòng hoặc Nhập số dòng (mẫu phân tầng; với CSV mới dùng bộ chia đã lưu ở Menu 02); Toàn bộ thuộc tính hoặc Top K theo bảng xếp hạng Fit; chọn một trong 5 thuật toán, cấu hình và huấn luyện. Hiển thị đầy đủ chỉ số, Confusion Matrix, Classification Report, ROC/AUC, Permutation Importance theo nhóm thuộc tính gốc và tùy chọn chi tiết từng cột biến đổi, Learning Curve tùy chọn. CSV mới dùng trực tiếp các cột đã xuất; giữ bộ chia từ Menu 02, đổi số dòng hoặc tỷ lệ bằng phiên bản CSV mới. Không phục hồi biểu đồ cấu trúc thuật toán đã bỏ.
-6. **Menu 05** lưu và đọc tên/loại CSV, hash nguồn, thuộc tính, bộ chia, Pipeline, kết quả. Có thể sao chép cấu hình sang Menu 04. **Menu 06** chế độ Hiệu quả mô hình chọn mọi lần chạy hợp lệ (khác CSV, thuật toán, Features, tham số, bộ chia, kể cả nghiên cứu Leakage); có chỉ số/ROC tổng hợp khi có điểm liên tục. Nếu khác tập đánh giá hoặc có Leakage thì báo cáo tham khảo, không xác nhận Best Model. So sánh thực nghiệm A/B cũ giữ nguyên kiểm tra đối chứng. Chọn Best Model trên Validation khi đủ điều kiện; Testing để đánh giá cuối.
-7. **Menu 08** dự đoán trên dữ liệu đầu vào gốc bằng Pipeline đã lưu (không yêu cầu khách tự One-Hot/Scaling). **Menu 09** đọc Best Model và tối đa Top 5 Importance dương đã lưu, khuyến nghị và hạn chế. Mục Best Model (ID 07) được tích hợp vào Menu 06; thanh điều hướng có tám mục và giữ các ID 08, 09 cho Dự đoán, Kết luận.
+**Cấu hình thực nghiệm nhanh:** Tại Menu 02, chọn mẫu 10.000 dòng khi thiết lập bộ chia để giảm thời gian huấn luyện và so sánh năm thuật toán. Menu 03 và Menu 04 sử dụng bộ chia đã lưu. Việc giới hạn số dòng mẫu không làm thay đổi số dòng của CSV kết quả được xuất sau tiền xử lý.
 
-## CSV tự đặt tên và huấn luyện trực tiếp
+## 7. Kiểm thử và phạm vi ứng dụng
 
-Mỗi lần chỉ xuất một CSV kết quả do người dùng đặt tên, theo các lựa chọn làm sạch, loại 0/1/2 cột Leakage, mã hóa và chuẩn hóa. Không ghi đè hoặc xuất thêm Clean36/Clean34/Encoded/Scaled ngoài lựa chọn. Bản gốc vẫn nằm tại `data/hotel_booking.csv`. Các tệp hồ sơ nội bộ không xuất hiện trong danh sách CSV.
+Chạy bộ kiểm thử tự động bằng Python trong môi trường đã cài đặt thư viện:
 
-| Cấu hình CSV mới | Biến đổi khi học |
-|---|---|
-| Gốc | Pipeline như trước |
-| Làm sạch (có/không loại Leakage) | Dùng CSV đã làm sạch; bổ sung các bước cần cho thuật toán chưa được làm |
-| Mã hóa | Dùng trực tiếp cột One-Hot; không scale tự động |
-| Chuẩn hóa | Dùng trực tiếp giá trị số StandardScaler; mã hóa danh mục còn lại |
-| Mã hóa và chuẩn hóa | Dùng trực tiếp cột biến đổi; không fit lại các bước đã xuất |
+```powershell
+python -m unittest discover -s tests -v
+```
 
-Giữ nhãn và định danh trong CSV nội bộ nhưng không cho vào X. Không chuẩn hóa nhãn/định danh/cột One-Hot. Các cột Leakage được giữ nguyên nếu người dùng không chọn loại, chỉ được dùng trong nghiên cứu Leakage A đúng điều kiện. CSV biến đổi có thể điền các giá trị thiếu bắt buộc để tạo đầu vào số; ở cấu hình chỉ làm sạch giữ lựa chọn không điền thiếu. Top K vẫn tính theo thuộc tính gốc, ánh xạ sang các cột mã hóa thực tế.
+Đề tài tập trung vào nghiên cứu và thực nghiệm học máy trên dữ liệu lịch sử. Hệ thống chưa được kiểm chứng trên dữ liệu của khách sạn khác hoặc theo thứ tự thời gian. Ngưỡng tối ưu hiện phục vụ phân tích, chưa được tự động áp dụng vào dự đoán đơn mới. Môi trường kiểm thử mã nguồn được ghi nhận là Python 3.13.5; khả năng tương thích đầy đủ với các bản cấu hình Python 3.14/3.15 trên Windows cần được kiểm tra khi cài đặt.
 
-## Tính nhất quán và chống rò rỉ
+## 8. Tài liệu tham khảo
 
-- Chọn bộ chia tại bước xác nhận Menu 02 (mặc định 20% Test, 20% Validation trong Training, seed 42, nhóm nghiệp vụ), tùy chọn mẫu học. Học tham số biến đổi chỉ trên Fit; xuất toàn bộ dòng. Menu 03/04 dùng đúng bộ chia đó; nếu muốn đổi, tạo một CSV mới. Không âm thầm học lại các bước đã xuất.
-- Huấn luyện mô hình Validation trên Fit, mô hình cuối trên Training; cả hai dùng chung bộ biến đổi đã fit trên Fit. CSV mới đọc theo cột thực tế đã xuất; chỉ fit các bước còn thiếu trên Fit. Lưu bộ biến đổi tương ứng để dự đoán từ thuộc tính gốc; xác minh replay trước khi huấn luyện. Learning Curve là thực nghiệm riêng, fit bản sao trên từng tập con, không tái sử dụng tham số đã fit trên tập lớn hơn.
-- CSV V6 cũ và lịch sử cũ vẫn đọc được theo cơ chế cũ (recipe replay); chúng không có bộ biến đổi đầy đủ của định dạng mới. Muốn huấn luyện trực tiếp, tạo lại CSV mới bằng Menu 02. Không ghi đè kho cũ.
-- So sánh mọi lần chạy hợp lệ; cùng nguồn đã xác minh và cùng nhãn, STT Validation/Testing mới đối chiếu trực tiếp. Khác tập đánh giá hoặc Leakage chỉ tham khảo. Không khẳng định tránh mọi dạng rò rỉ; chưa đánh giá theo thời gian hoặc khách sạn mới.
-- Feature Importance của CSV mới tính F1 giảm trên ma trận đã biến đổi, hoán vị đồng thời nhóm cột One-Hot thuộc cùng thuộc tính gốc. Chi tiết mỗi cột là chẩn đoán tùy chọn vì có thể phá cấu trúc One-Hot. Không dùng Testing để chọn lại Top K.
-- KNN và SVC kernel có thể chậm trên dữ liệu lớn. Chọn mẫu tại Menu 02 khi tạo CSV để demo. Không tự giảm mẫu.
-
-## Lưu trữ
-
-`data/processed/CLEAN_<id>/`: một CSV kết quả công khai trong kho ứng dụng, `row_ids.csv` (STT nội bộ), `_source_before_fit.dat` (dữ liệu trước fit phục vụ truy vết), `preprocessing_log.json`, `preprocessing_config.json`, `dataset_metadata.json`, `quality_validation.json`, `transform_metadata.json`, `transform_fit_ids.npz`, `transform_steps.joblib`. Chỉ nạp Joblib nội bộ tin cậy. `.trash/` giữ CSV đã xóa khỏi kho để kiểm chứng mô hình cũ. Định dạng cũ tiếp tục được hỗ trợ.
-
-`data/splits/`, `data/feature_selections/`, `saved_models/`, `saved_comparisons/`, `best_models/`, `saved_predictions/`: giữ cấu trúc V6. Khi chuyển bản mới, sao lưu và giữ các thư mục này, không ghi đè lịch sử.
-
-## Mã chuẩn và kiểm thử
-
-- https://scikit-learn.org/stable/common_pitfalls.html
-- https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html
-- https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html
-- https://scikit-learn.org/stable/modules/compose.html
-- https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html
-- https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.corr.html
-- https://scikit-learn.org/stable/modules/generated/sklearn.inspection.permutation_importance.html
-- https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_curve.html
-
-`python -m unittest discover -s tests -v`. `tests/test_single_direct_csv.py` kiểm tra luồng mới, tên CSV, một đầu ra, bộ chia, Top K, 20 cấu hình huấn luyện, replay, Importance, so sánh và bảo vệ hash. Các test `test_v6_variants.py` và `test_preprocessing_review.py` giữ kiểm tra tương thích định dạng cũ. Các test trên mẫu thật không phải kết quả thực nghiệm chính thức. Không đóng gói kết quả test hoặc file đã biến đổi hàng trăm MB; tạo chúng từ Menu 02 sau khi chạy.
-
-
-### Menu 06 – So sánh, Best Model và Lịch sử
-
-- Chỉ hiển thị một khu vực đang chọn. Trong So sánh, nhấn **Kiểm tra và so sánh**, chọn nhóm kết quả rồi mở **Lưu kết quả so sánh**.
-- Tab **Best Model** sử dụng báo cáo so sánh đủ điều kiện đã lưu. Lý do lựa chọn được sinh tự động từ xếp hạng Validation đã kiểm chứng; ghi chú bổ sung không bắt buộc. Người dùng vẫn phải xác nhận điều kiện sử dụng.
-- Tab **Lịch sử** đọc báo cáo trong `saved_comparisons/`, không nạp hoặc huấn luyện Pipeline. Báo cáo mới lưu hình ROC, AUC và các phân tích tùy chọn đã tính (Feature Importance, Learning Curve, độ trễ). Báo cáo cũ vẫn đọc được bảng đã lưu; nếu không có hình ROC thì chỉ hiện dữ liệu AUC có sẵn.
-- Xóa báo cáo chuyển vào `saved_comparisons/.trash/`; bảo vệ báo cáo làm căn cứ cho Best Model đã xác nhận. Không xóa mô hình huấn luyện.
-
-### Menu 08 – Dự đoán (mục thứ 7 trên thanh điều hướng)
-- **Kiểm chứng**: Training, Testing, All hoặc CSV mới có nhãn. Training/Testing khôi phục đúng Dataset Hash, STT và nhãn của lần chạy; không chia lại dữ liệu. All là toàn bộ nguồn tương ứng, kể cả các dòng không được chọn khi huấn luyện mẫu. Training/All chỉ khảo sát; Testing là tái kiểm chứng, không phải thử nghiệm độc lập mới.
-- **Dự đoán mới**: nhập một đơn hoặc nạp CSV gốc theo thuộc tính đã lưu; Pipeline tự biến đổi, không fit lại. Các mô hình không đủ điều kiện ứng dụng vẫn bị chặn.
-- **Lịch sử**: xem, tải CSV đầy đủ và xóa bản ghi dự đoán (chuyển vào `.trash`), không xóa mô hình. Chỉ lưu dữ liệu đầu vào và kết quả khi người dùng đồng ý.
-- Nếu nguồn gốc hoặc phiên bản sạch đã mất/không khớp, nạp lại đúng dữ liệu tại Menu 01 hoặc khôi phục phiên bản tại Menu 02. Không dùng CSV đã biến đổi làm dữ liệu gốc lần nữa.
+- Scikit-learn: https://scikit-learn.org/stable/
+- Kiểm soát rò rỉ dữ liệu: https://scikit-learn.org/stable/common_pitfalls.html
+- Pandas: https://pandas.pydata.org/docs/
+- Streamlit: https://docs.streamlit.io/
