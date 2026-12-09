@@ -120,7 +120,27 @@ python -m unittest discover -s tests -v
 
 ## 8. Tài liệu tham khảo
 
-- Scikit-learn: https://scikit-learn.org/stable/
-- Kiểm soát rò rỉ dữ liệu: https://scikit-learn.org/stable/common_pitfalls.html
-- Pandas: https://pandas.pydata.org/docs/
-- Streamlit: https://docs.streamlit.io/
+1. Vũ Hữu Tiệp (2018), *Machine Learning cơ bản*, NXB Khoa học và Kỹ thuật.  
+   https://machinelearningcoban.com
+
+2. Vũ Hữu Tiệp (2017), “Bài 33: Các phương pháp đánh giá một hệ thống phân lớp”, *Machine Learning cơ bản*.  
+   https://machinelearningcoban.com/2017/08/31/evaluation/
+
+3. N. António, A. de Almeida, L. Nunes (2019), “Hotel booking demand datasets”, *Data in Brief*, vol. 22, pp. 41–49.  
+   DOI: https://doi.org/10.1016/j.dib.2018.11.126
+
+4. L. Breiman (2001), “Random Forests”, *Machine Learning*, vol. 45, pp. 5–32.  
+   DOI: https://doi.org/10.1023/A:1010933404324
+
+5. Kaggle, *Hotel Booking Demand*.  
+   https://www.kaggle.com/competitions/hotel-booking-demand/data
+
+6. Scikit-learn Developers, *Scikit-learn User Guide: Supervised learning, Preprocessing, Model evaluation and Common pitfalls*.  
+   https://scikit-learn.org/stable/user_guide.html
+
+7. Pandas Development Team, *Pandas Documentation*.  
+   https://pandas.pydata.org/docs/
+
+8. Streamlit Inc., *Streamlit Documentation*.  
+   https://docs.streamlit.io/
+
