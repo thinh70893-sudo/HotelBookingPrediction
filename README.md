@@ -1,4 +1,4 @@
-# Hotel Booking Prediction V6
+# Hotel Booking Prediction 
 
 Streamlit · Tiếng Việt · Logistic Regression, KNN, Decision Tree, Random Forest, SVM.
 Phiên bản V6 Compact UI Direct CSV, đã cập nhật xác nhận Best Model. CSV gốc `data/hotel_booking.csv` không đổi tên hoặc nội dung. Không đóng gói mô hình hay kết quả giả.
@@ -17,7 +17,7 @@ py -3.14 -m venv .venv314
 
 Python 3.15: thay `3.14` bằng `3.15` và `.venv314` bằng `.venv315`. Không sao chép venv từ máy khác. Khi nâng cấp, sao lưu project cũ và các thư mục `data/processed/`, `data/splits/`, `data/feature_selections/`, `saved_models/`, `saved_comparisons/`, `best_models/`, `saved_predictions/`. Joblib chỉ nạp từ nguồn nội bộ tin cậy và đúng phiên bản scikit-learn. Các ràng buộc phiên bản thư viện được giữ nguyên từ bản nền tảng; môi trường kiểm thử thực tế Python 3.13.5, pandas 2.2.3, scikit-learn 1.8.0; chưa chạy Windows Python 3.14/3.15 hoặc giao diện Streamlit tại máy đóng gói.
 
-## Luồng chính V6
+## Luồng chính 
 
 1. **Menu 01** nạp CSV gốc. Không sửa dữ liệu gốc.
 2. **Menu 02** làm sạch toàn bộ CSV: kiểm tra chất lượng → Missing → Duplicate → Outlier → Leakage → kiểm tra lại. Mặc định gợi ý Unknown/No Agent/No Company; giữ nghi trùng và ngoại lai thống kê nếu chưa xác minh. Loại dòng bất hợp lệ phải xác nhận. Sau đó có hai ô tích One-Hot Encoding và StandardScaler. Không chọn, chọn một hoặc chọn cả hai. Xác nhận lựa chọn, đặt tên CSV kết quả, chọn bộ chia, chuẩn bị và xem hai CSV (gốc và kết quả), rồi nhấn **Xác nhận và lưu CSV kết quả**. Mỗi lần tạo đúng một CSV mới; xuất toàn bộ dòng còn lại sau làm sạch. Số dòng mẫu trong cấu hình bộ chia chỉ giới hạn tập học/đánh giá, không giới hạn số dòng xuất.
