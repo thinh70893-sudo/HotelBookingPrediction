@@ -1,0 +1,53 @@
+/* V6 Compact UI: only native application controls, never chart or image elements. */
+:root {--ui-ink:#111111;--ui-muted:#334155;--ui-navy:#1e3a8a;--ui-line:#aebccd;--ui-soft:#f1f5f9;}
+[data-testid="stAppViewContainer"], [data-testid="stApp"], [data-testid="stHeader"] {background:#fff;}
+.block-container {max-width:1700px;padding:2.65rem 1.5rem 1.5rem;}
+[data-testid="stVerticalBlock"] {gap:.65rem;}
+[data-testid="stHorizontalBlock"] {gap:.85rem;}
+[data-testid="stMarkdownContainer"] {color:var(--ui-ink);font-size:14px;line-height:1.5;}
+[data-testid="stMarkdownContainer"] p,[data-testid="stMarkdownContainer"] li {font-size:14px;line-height:1.5;margin-bottom:.3rem;}
+[data-testid="stMarkdownContainer"] h1, [data-testid="stHeading"] h1 {font-size:22px!important;font-weight:700;letter-spacing:normal;line-height:1.3;padding:.25rem 0 .35rem;color:var(--ui-ink);}
+[data-testid="stMarkdownContainer"] h2, [data-testid="stHeading"] h2 {font-size:18px!important;font-weight:700;line-height:1.35;padding:.3rem 0;color:var(--ui-ink);}
+[data-testid="stMarkdownContainer"] h3, [data-testid="stHeading"] h3 {font-size:16px!important;font-weight:700;line-height:1.4;padding:.25rem 0;color:var(--ui-ink);}
+[data-testid="stMarkdownContainer"] strong {font-weight:700;}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {font-size:12.5px;line-height:1.45;color:var(--ui-muted);}
+[data-testid="stWidgetLabel"] {margin-bottom:.15rem;}
+[data-testid="stWidgetLabel"] p {font-size:14px!important;font-weight:650;color:var(--ui-ink);}
+[data-testid="stMarkdownContainer"] hr {margin:.55rem 0;border-color:var(--ui-line);}
+section[data-testid="stSidebar"] {background:#fff;border-right:1px solid var(--ui-line);}
+section[data-testid="stSidebar"][aria-expanded="true"] {width:248px;min-width:248px;max-width:248px;}
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding:0 .65rem;}
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.28rem;}
+section[data-testid="stSidebar"] [data-testid="stButton"] button {justify-content:flex-start;text-align:left;min-height:34px;padding:.32rem .55rem;font-size:13px;line-height:1.35;}
+section[data-testid="stSidebar"] [data-testid="stButton"] button p {font-size:13px;line-height:1.35;text-align:left;}
+:is([data-testid="stButton"],[data-testid="stDownloadButton"],[data-testid="stFormSubmitButton"]) button {min-height:34px;padding:.3rem .75rem;border-radius:5px;font-size:14px;font-weight:650;line-height:1.35;}
+:is([data-testid="stButton"],[data-testid="stDownloadButton"],[data-testid="stFormSubmitButton"]) button p {font-size:13.5px;font-weight:650;line-height:1.35;margin:0;}
+:is([data-testid="stButton"],[data-testid="stDownloadButton"],[data-testid="stFormSubmitButton"]) button:disabled {opacity:.6;}
+:is([data-testid="stButton"],[data-testid="stFormSubmitButton"]) button[kind="primary"]:not(:disabled) {color:#fff;background:var(--ui-navy);border:1px solid var(--ui-navy);}
+:is([data-testid="stButton"],[data-testid="stFormSubmitButton"]) button[kind="primary"]:not(:disabled):hover {background:#172554;border-color:#172554;}
+:is([data-testid="stButton"],[data-testid="stFormSubmitButton"]) button[kind="primary"]:not(:disabled) p {color:#fff;}
+:is([data-testid="stButton"],[data-testid="stDownloadButton"],[data-testid="stFormSubmitButton"]) button[kind="secondary"]:not(:disabled) {color:var(--ui-ink);background:#fff;border:1px solid var(--ui-line);}
+:is([data-testid="stButton"],[data-testid="stDownloadButton"],[data-testid="stFormSubmitButton"]) button[kind="secondary"]:not(:disabled):hover {border-color:var(--ui-navy);background:var(--ui-soft);color:var(--ui-navy);}
+:is([data-testid="stButton"],[data-testid="stDownloadButton"],[data-testid="stFormSubmitButton"]) button:focus-visible {outline:2px solid var(--ui-navy);outline-offset:2px;}
+:is([data-testid="stTextInput"],[data-testid="stNumberInput"],[data-testid="stTextArea"],[data-testid="stSelectbox"],[data-testid="stMultiSelect"]) :is([data-baseweb="input"],[data-baseweb="base-input"],[data-baseweb="textarea"],[data-baseweb="select"] > div) {border-radius:5px;color:var(--ui-ink);font-size:14px;}
+:is([data-testid="stTextInput"],[data-testid="stNumberInput"],[data-testid="stSelectbox"],[data-testid="stMultiSelect"]) :is([data-baseweb="input"],[data-baseweb="select"] > div) {min-height:35px;border-color:var(--ui-line);}
+:is([data-testid="stTextInput"],[data-testid="stNumberInput"],[data-testid="stTextArea"]) :is(input,textarea) {color:var(--ui-ink);font-size:14px;}
+:is([data-testid="stRadio"],[data-testid="stCheckbox"]) label p {font-size:14px;font-weight:550;color:var(--ui-ink);}
+[data-testid="stTabs"] [role="tablist"] {gap:.65rem;border-bottom:1px solid var(--ui-line);}
+[data-testid="stTabs"] [role="tab"] {min-height:34px;padding:.25rem .3rem;}
+[data-testid="stTabs"] [role="tab"] p {font-size:14px;font-weight:650;}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p {color:var(--ui-navy);}
+[data-testid="stExpander"] details {border:1px solid var(--ui-line);border-radius:5px;}
+[data-testid="stExpander"] summary {padding:.4rem .65rem;}
+[data-testid="stExpander"] summary p {font-size:14px;font-weight:650;}
+[data-testid="stMetric"] {background:#fff;border:1px solid var(--ui-line);border-radius:5px;padding:8px 11px;}
+[data-testid="stMetricLabel"] p {font-size:13px;font-weight:650;color:var(--ui-ink);}
+[data-testid="stMetricValue"] {font-size:20px!important;line-height:1.3;font-weight:700;color:var(--ui-navy);font-variant-numeric:tabular-nums;}
+[data-testid="stDataFrame"] {border:1px solid var(--ui-line);border-radius:4px;}
+[data-testid="stAlert"] {padding:.55rem .8rem;border-radius:5px;}
+[data-testid="stProgress"] p {font-size:13px;font-weight:600;}
+@media(max-width:900px) {.block-container {padding-left:1rem;padding-right:1rem;} [data-testid="stHorizontalBlock"] {gap:.55rem;}}
+@media(max-width:600px) {.block-container {padding-left:.75rem;padding-right:.75rem;} [data-testid="stMarkdownContainer"] h1, [data-testid="stHeading"] h1 {font-size:20px!important;}}
+
+[data-testid="stMetricValue"] > div {font-size:20px!important;line-height:1.3;}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {min-width:0;}

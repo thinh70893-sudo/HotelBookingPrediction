@@ -1,0 +1,23 @@
+.venv/
+.venv315/
+.venv314/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Local datasets derived from source; may contain identifiers
+data/processed/
+saved_models/
+
+saved_comparisons/
+
+best_models/
+
+saved_predictions/
+
+data/splits/
+
+data/hotel_booking.csv
+data/hotel_booking(1).csv
+.env
+.streamlit/secrets.toml
